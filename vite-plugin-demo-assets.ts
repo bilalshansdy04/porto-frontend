@@ -89,7 +89,7 @@ export function demoAssetsPlugin(): Plugin {
       // Match JSX src={... ? "Logo.svg" : "Logo2.svg"}
       transformed = transformed.replace(
         /\bsrc=\{([^}]+)\}/g,
-        (fullMatch, expr) => {
+        (_fullMatch, expr) => {
           const replaced = expr.replace(
             /(["'`])(?!https?:\/\/|\/|data:|blob:)(?:\.\/)?([^"'`]+\.(?:svg|png|jpe?g|webp|gif|avif|ico))\1/g,
             `$1/demos/${demoSlug}/$2$1`
