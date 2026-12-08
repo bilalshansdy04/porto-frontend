@@ -4,6 +4,7 @@ import { api } from "../../services/api";
 import type { DashboardStats } from "../../services/api";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
+import { useAdminBasePath } from "@/lib/adminSession";
 import {
   Table,
   TableBody,
@@ -14,6 +15,7 @@ import {
 } from "@/components/ui/table";
 
 export function AdminDashboard() {
+  const basePath = useAdminBasePath();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -64,7 +66,7 @@ export function AdminDashboard() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
             <Link
-              to="/admin/projects"
+              to={`${basePath}/projects`}
               className={buttonVariants({
                 className: "px-6 rounded-lg text-white justify-center",
               })}
@@ -108,7 +110,7 @@ export function AdminDashboard() {
               {stats.summary || "No summary provided. Edit profile to add."}
             </p>
             <Link
-              to="/admin/profile/edit"
+              to={`${basePath}/profile/edit`}
               className={buttonVariants({
                 variant: "link",
                 className:
@@ -156,7 +158,7 @@ export function AdminDashboard() {
         <CardHeader className="flex flex-row items-center justify-between bg-surface-container-low border-b border-outline-variant py-4">
           <CardTitle className="text-lg">Recent Projects</CardTitle>
           <Link
-            to="/admin/projects"
+            to={`${basePath}/projects`}
             className={buttonVariants({
               variant: "link",
               className: "p-0 h-auto",
@@ -210,7 +212,7 @@ export function AdminDashboard() {
                       </TableCell>
                       <TableCell className="text-right px-6 py-4">
                         <Link
-                          to={`/admin/projects/${project.id}/edit`}
+                          to={`${basePath}/projects/${project.id}/edit`}
                           className={buttonVariants({
                             variant: "ghost",
                             size: "icon",

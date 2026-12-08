@@ -21,6 +21,7 @@ import { SecretAdminGateway } from "./components/SecretAdminGateway";
 import { CustomCursor } from "./components/CustomCursor";
 import { AuroraBackground } from "./components/AuroraBackground";
 import { ScrollProgress } from "./components/ScrollProgress";
+import { useAdminSlug } from "./lib/adminSession";
 
 function PublicShell() {
   const location = useLocation();
@@ -38,6 +39,7 @@ function PublicShell() {
           <Route path="/all-category" element={<AllCategory />} />
           <Route path="/category/:slug" element={<CategoryDetail />} />
           <Route path="/:slug" element={<CategoryDetail />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
       <Footer />
@@ -46,6 +48,8 @@ function PublicShell() {
 }
 
 function App() {
+  const adminSlug = useAdminSlug();
+
   return (
     <Router>
       <Routes>
@@ -55,17 +59,22 @@ function App() {
         {/* Legacy redirect for previous /landingpage1 */}
         <Route path="/landingpage1" element={<Navigate to="/demos/landingpage1" replace />} />
 
-        {/* Admin Routes */}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboard />} />
-          <Route path="profile/edit" element={<AdminEditProfile />} />
-          <Route path="projects" element={<AdminManageProjects />} />
-          <Route path="projects/:id/edit" element={<AdminEditProject />} />
-          <Route path="categories" element={<AdminManageCategories />} />
-          <Route path="skills" element={<AdminManageSkills />} />
-          <Route path="journey" element={<AdminProfessionalJourney />} />
-          <Route path="settings" element={<AdminSettings />} />
-        </Route>
+        {/* Block direct /admin access */}
+        <Route path="/admin/*" element={<Navigate to="/" replace />} />
+
+        {/* Dynamic Randomized Admin Routes */}
+        {adminSlug && (
+          <Route path={`/${adminSlug}`} element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="profile/edit" element={<AdminEditProfile />} />
+            <Route path="projects" element={<AdminManageProjects />} />
+            <Route path="projects/:id/edit" element={<AdminEditProject />} />
+            <Route path="categories" element={<AdminManageCategories />} />
+            <Route path="skills" element={<AdminManageSkills />} />
+            <Route path="journey" element={<AdminProfessionalJourney />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
+        )}
 
         {/* Public Portfolio Routes */}
         <Route

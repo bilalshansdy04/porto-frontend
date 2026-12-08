@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { createAdminSession } from "@/lib/adminSession";
 
 export function SecretAdminGateway() {
   const navigate = useNavigate();
@@ -26,6 +27,7 @@ export function SecretAdminGateway() {
 
   // Global keyboard listener
   useEffect(() => {
+    if (!SECRET_PASSWORD) return;
     let typed = "";
     const handleKeyDown = (e: KeyboardEvent) => {
       // Ignore if typing inside an input/textarea
@@ -47,7 +49,8 @@ export function SecretAdminGateway() {
         if (typed === SECRET_PASSWORD) {
           typed = ""; // reset
           setIsOpen(false);
-          navigate("/admin");
+          const slug = createAdminSession();
+          navigate(`/${slug}`);
         }
       }
     };
@@ -58,11 +61,12 @@ export function SecretAdminGateway() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === SECRET_PASSWORD) {
+    if (SECRET_PASSWORD && password === SECRET_PASSWORD) {
       setIsOpen(false);
       setPassword("");
       setError(false);
-      navigate("/admin");
+      const slug = createAdminSession();
+      navigate(`/${slug}`);
     } else {
       setError(true);
     }

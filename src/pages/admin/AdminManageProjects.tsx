@@ -8,6 +8,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useAdminBasePath } from "@/lib/adminSession";
 import {
   Table,
   TableBody,
@@ -22,6 +23,7 @@ export function AdminManageProjects() {
   const [categoriesList, setCategoriesList] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const basePath = useAdminBasePath();
 
   // Form states
   const [name, setName] = useState("");
@@ -100,7 +102,7 @@ export function AdminManageProjects() {
         description: "Project created successfully!",
         type: "success",
       });
-      navigate(`/admin/projects/${newProject.id}/edit`);
+      navigate(`${basePath}/projects/${newProject.id}/edit`);
     } catch (err) {
       console.error("Failed to create project", err);
       toast.add({
@@ -259,7 +261,7 @@ export function AdminManageProjects() {
                       </TableCell>
                       <TableCell className="space-x-2 px-6 py-4 border-0 text-right">
                         <Link
-                          to={`/admin/projects/${project.id}/edit`}
+                          to={`${basePath}/projects/${project.id}/edit`}
                           className={buttonVariants({
                             variant: "ghost",
                             size: "icon",

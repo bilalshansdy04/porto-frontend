@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useAdminBasePath } from "@/lib/adminSession";
 
 
 const SimpleArrayField = ({
@@ -158,6 +159,7 @@ const ArrayField = ({
 export function AdminEditProject() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const basePath = useAdminBasePath();
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -293,7 +295,7 @@ export function AdminEditProject() {
         is_visible: project?.is_visible ?? false,
       });
       // Navigate back to project list
-      navigate("/admin/projects");
+      navigate(`${basePath}/projects`);
     } catch (err) {
       console.error("Failed to update project", err);
       toast.add({ title: "Error", description: "Failed to update project details.", type: "error" });
@@ -599,7 +601,7 @@ export function AdminEditProject() {
             <Button
               variant="ghost"
               type="button"
-              onClick={() => navigate("/admin/projects")}
+              onClick={() => navigate(`${basePath}/projects`)}
             >
               Cancel
             </Button>

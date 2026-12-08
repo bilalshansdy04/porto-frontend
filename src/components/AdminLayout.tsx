@@ -2,9 +2,11 @@ import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { buttonVariants, Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { clearAdminSession, useAdminBasePath } from "@/lib/adminSession";
 
 export function AdminLayout() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const basePath = useAdminBasePath();
 
   const closeMobileNav = () => setMobileNavOpen(false);
 
@@ -43,7 +45,7 @@ export function AdminLayout() {
         </div>
         <div className="flex-1 space-y-2 mt-4 overflow-y-auto">
           <NavLink
-            to="/admin"
+            to={basePath}
             end
             onClick={closeMobileNav}
             className={({ isActive }) =>
@@ -64,7 +66,7 @@ export function AdminLayout() {
           </NavLink>
           
           <NavLink
-            to="/admin/projects"
+            to={`${basePath}/projects`}
             onClick={closeMobileNav}
             className={({ isActive }) =>
               cn(
@@ -84,7 +86,7 @@ export function AdminLayout() {
           </NavLink>
 
           <NavLink
-            to="/admin/categories"
+            to={`${basePath}/categories`}
             onClick={closeMobileNav}
             className={({ isActive }) =>
               cn(
@@ -104,7 +106,7 @@ export function AdminLayout() {
           </NavLink>
           
           <NavLink
-            to="/admin/journey"
+            to={`${basePath}/journey`}
             onClick={closeMobileNav}
             className={({ isActive }) =>
               cn(
@@ -124,7 +126,7 @@ export function AdminLayout() {
           </NavLink>
           
           <NavLink
-            to="/admin/skills"
+            to={`${basePath}/skills`}
             onClick={closeMobileNav}
             className={({ isActive }) =>
               cn(
@@ -144,7 +146,7 @@ export function AdminLayout() {
           </NavLink>
           
           <NavLink
-            to="/admin/settings"
+            to={`${basePath}/settings`}
             onClick={closeMobileNav}
             className={({ isActive }) =>
               cn(
@@ -165,7 +167,10 @@ export function AdminLayout() {
           
           <NavLink
             to="/"
-            onClick={closeMobileNav}
+            onClick={() => {
+              closeMobileNav();
+              clearAdminSession();
+            }}
             className={cn(
               buttonVariants({ variant: "ghost" }),
               "w-full justify-start gap-3 px-4 py-3.5 text-base mt-auto text-secondary"
